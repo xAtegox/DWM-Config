@@ -429,12 +429,13 @@ static xcb_connection_t *xcon;
 /* configuration, allows nested code to access above variables */
 #include "config.h"
 
-/* the dockapp column lives only on the primary monitor (num 0), so the right-edge
- * clearance it reserves must only apply there — other monitors keep the full width */
+/* the dockapp column is now spawned on every monitor, so each one reserves
+ * the same right-edge clearance for its dockapps as the primary. */
 int
 dockclear(Monitor *m)
 {
-	return m->num == 0 ? dockclearance : 0;
+	(void)m; /* reserved on all monitors now */
+	return dockclearance;
 }
 
 /* compile-time check if all tags fit into an unsigned int bit array. */
@@ -631,12 +632,16 @@ maybefloat(Client *c)
 				strncpy(c->notchlabel, r->staticlabel, sizeof c->notchlabel - 1);
 				c->notchlabel[sizeof c->notchlabel - 1] = '\0';
 			}
-			if (c->initx == 0 && c->inity == 0) {
-				resize(c, c->mon->wx + (c->mon->ww - WIDTH(c)) / 2,
-					c->mon->wy + (c->mon->wh - HEIGHT(c)) / 2,
-					c->initw, c->inith, 0);
-			} else {
-				resize(c, c->initx, c->inity, c->initw, c->inith, 0);
+			/* dockapps are placed by the external script — never let the
+			 * late-arriving class hint recentre them onto selmon */
+			if (!c->isdockapp) {
+				if (c->initx == 0 && c->inity == 0) {
+					resize(c, c->mon->wx + (c->mon->ww - WIDTH(c)) / 2,
+						c->mon->wy + (c->mon->wh - HEIGHT(c)) / 2,
+						c->initw, c->inith, 0);
+				} else {
+					resize(c, c->initx, c->inity, c->initw, c->inith, 0);
+				}
 			}
 			if (!c->twin && !c->nomaximalist && !c->nonotch && !isqmmp(c))
 				createnotch(c);
@@ -2046,8 +2051,8 @@ manage(Window w, XWindowAttributes *wa)
 	c->x = MAX(c->x, c->mon->wx);
 	c->y = MAX(c->y, c->mon->wy);
 
-	/* center floating windows */
-	if (c->isfloating && wa->x == 0 && wa->y == 0) {
+	/* center floating windows (never dockapps — those are placed externally) */
+	if (c->isfloating && !c->isdockapp && wa->x == 0 && wa->y == 0) {
 		c->x = c->mon->wx + (c->mon->ww - rightclear - WIDTH(c)) / 2;
 		c->y = c->mon->wy + (c->mon->wh - HEIGHT(c)) / 2;
 	}
