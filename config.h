@@ -81,11 +81,11 @@ static const int resizehints = 1;
 static const int lockfullscreen = 0; // 1 = fullscreen can't be toggled off
 
 static const Layout layouts[] = {
-    {"", tile},
-    {"", NULL},
-    {"", monocle},
-    {"", spiral},
-    {"󱤆", dwindle},
+    {"", tile},
+    {"", NULL},
+    {"󱤆", monocle},
+    {"", spiral},
+    {"", dwindle},
 };
 
 /* ---------------------------- keybind macros ------------------------------- */
@@ -135,10 +135,10 @@ static const Arg tagexec[] = {
 
 /* ---------------------------- keybindings ----------------------------------- */
 static const Key keys[] = {
+    STACKKEYS(MODKEY, focus) STACKKEYS(MODKEY | ShiftMask, push)
     {MODKEY,                             XK_p,            spawn,            {.v = dmenucmd}},    // Open Dmenu (like a terminal to start apps)
     {MODKEY,                             XK_Return,       spawn,            {.v = termcmd}},     // Spawn Terminal (this config is kitty)
     {MODKEY | ControlMask,               XK_b,            togglebar,        {0}},                // Toggle Top Bar
-    STACKKEYS(MODKEY, focus) STACKKEYS(MODKEY | ShiftMask, push)
     {MODKEY | ShiftMask,                 XK_i,            incnmaster,       {.i = +1}},          // Increrase master windows
     {MODKEY | ControlMask,               XK_i,            incnmaster,       {.i = -1}},          // Decrerase Master windows
     {MODKEY,                             XK_Tab,          view,             {0}},                // Swap between 2 last visited tabs
@@ -166,11 +166,11 @@ static const Key keys[] = {
     {MODKEY,                             XK_f,            togglefullscreen, {0}},                // Toggle Fulscreen
     {MODKEY | ControlMask | ShiftMask,   XK_m,            togglemaximalist, {0}},                // Toggle Maximalist Mode (WindowMaker Mode)
     {MODKEY | Mod1Mask,                  XK_m,            togglespawnmax,   {0}},                // Toggle spawn-at-max-size: new windows in Maximalist Mode open at their maximum size (persists across reboots)
-//  {MODKEY,                             XK_k,            setlayout,        {.v = &layouts[1]}}, // Tile Layout
-//  {MODKEY | ShiftMask | ControlMask,   XK_k,            setlayout,        {.v = &layouts[2]}}, // Monocle Layout
-//  {MODKEY | ShiftMask,                 XK_k,            setlayout,        {.v = &layouts[3]}}, // Spiral Layout
-//  {MODKEY | ControlMask,               XK_k,            setlayout,        {.v = &layouts[4]}}, // Dwindle Layout
-//  {MODKEY | ControlMask,               XK_space,        setlayout,        {0}},                // Default Layout
+    {MODKEY,                             XK_KP_1,         setlayout,        {.v = &layouts[1]}}, // Tile Layout
+    {MODKEY,                             XK_KP_2,         setlayout,        {.v = &layouts[2]}}, // Monocle Layout
+    {MODKEY,                             XK_KP_3,         setlayout,        {.v = &layouts[3]}}, // Spiral Layout
+    {MODKEY,                             XK_KP_4,         setlayout,        {.v = &layouts[4]}}, // Dwindle Layout
+    {MODKEY,                             XK_KP_0,         setlayout,        {0}},                // Default Layout
     {MODKEY | ShiftMask,                 XK_space,        togglefloating,   {0}},                // Unfloat a window
     {MODKEY | ControlMask,               XK_space,        focusmaster,      {0}},                // Focus on master window
     {MODKEY | ControlMask | ShiftMask,   XK_l,            togglesticky,     {0}},                // Make window follow trough tabs
@@ -189,18 +189,13 @@ static const Key keys[] = {
     // Toggle dwmblocks
     {MODKEY | ControlMask,  XK_t,     togglebarstatus, {0}},
     // Specific app keybinds
-    {MODKEY,                           XK_m,     spawn, {.v = (const char *[]) {"kitty", "-e", "opencode", NULL}}},
     {MODKEY,                           XK_b,     spawn, {.v = (const char *[]) {"helium-browser", NULL}}}, // Browser
     {MODKEY,                           XK_d,     spawn, {.v = (const char *[]) {"kitty", "-e", "concord", NULL}}}, // DISCORD (concord)
     {MODKEY | ShiftMask,               XK_d,     spawn, {.v = (const char *[]) {"vesktop", NULL}}}, // Vesktop
     {MODKEY,                           XK_e,     spawn, SHCMD("emacsclient -c -F '((name . \"Emacs Client\") (title . \"Emacs Client\") (width . 110) (height . 53))'") }, // Bigger Floating Emacs Client
-    {MODKEY | ControlMask,             XK_e,     spawn, SHCMD("emacsclient --eval '(emacs-everywhere)'")}, // Emacs Everywhere
-    {MODKEY | ShiftMask,               XK_b,     spawn, {.v = (const char *[]) {"kitty", "-e", "ptui", NULL}}}, // Kitty Btop Terminal
     {MODKEY | ShiftMask,               XK_f,     spawn, {.v = (const char *[]) {"nautilus", NULL}}}, // File Browser
     {MODKEY | ShiftMask,               XK_r,     spawn, {.v = (const char *[]) {HOME "/.config/scripts/audio-video/screenrecord", "toggle", NULL}}}, // Screen Recording Script
-    {MODKEY | ControlMask,               XK_r,     spawn, {.v = (const char *[]) {HOME "/.config/scripts/audio-video/screenrecord-window", NULL}}}, // Window Screen Recording
     {MODKEY | ShiftMask,               XK_w,     spawn, {.v = (const char *[]) {HOME "/.config/scripts/images-photos-wallpapers/loadouts", NULL}}}, // Custom Wallpaper Picker Script
-    {MODKEY | ControlMask | ShiftMask, XK_w,     spawn, {.v = (const char *[]) {"onlyoffice-desktopeditors", NULL}}}, // OnlyOffice 
     {MODKEY,                           XK_t,     spawn, {.v = (const char *[]) {HOME "/.config/scripts/system/toggle-kitty-opacity", NULL}}}, // System Transparency Toggle
     {MODKEY | ShiftMask,               XK_t,     spawn, {.v = (const char *[]) {HOME "/.config/scripts/system/trackpad-toggle", NULL}}}, // Trackpad Toggle
     {MODKEY,                           XK_c,     spawn, {.v = (const char *[]) {HOME "/.config/scripts/audio-video/cam.sh", "--view", NULL}}}, // Open Camera
@@ -278,6 +273,8 @@ static const char *const autostart[] = {
 	"/bin/sh", "-c", "numlockx on", NULL,
   /* dunst */
 	"/bin/sh", "-c", "dunst", NULL,
+  /* mpd rpc */
+	"/bin/sh", "-c", "sleep 5 && mpd-discord-rpc", NULL,
 	/* dark mode */
 	"/bin/sh", "-c", "gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'", NULL,
 	/* pre-clear dwmblocks signal */
@@ -322,7 +319,6 @@ static const char *const maximalistcmd[] = {
 static const Rule rules[] = {
     { .title = "screenkey", .isfloating = 1, .monitor = -1, .nomaximalist = 1, .nofocus = 1, .alwaysbelow = 1},
     { .title = "Loadouts", .isfloating = 1, .monitor = 0},
-    { .title = "rmpc", .istop = 1},
     { .class = "Qmmp", .isfloating = 1, .monitor = -1, .nomaximalist = 1 },
     { .title = "Qmmp", .isfloating = 1, .monitor = -1, .nomaximalist = 1 },
     { .class = "Qmmp",       .title = "Qmmp",      .isfloating = 1, .monitor = -1, .nomaximalist = 1 },
