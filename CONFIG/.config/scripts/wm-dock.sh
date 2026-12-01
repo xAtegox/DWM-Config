@@ -55,6 +55,13 @@ grep '^P|' "$MONS" > "$MONS.sorted" 2>/dev/null
 grep -v '^P|' "$MONS" >> "$MONS.sorted" 2>/dev/null
 mv "$MONS.sorted" "$MONS"
 
+# Drop true mirror clones: mirrored outputs share the SAME origin+size in
+# xrandr, which would otherwise look like two separate monitors and spawn
+# two overlapping dock copies. Keep only the first occurrence of each
+# geometry (primary is first after the sort above, so it wins).
+awk -F'|' '!seen[$3"|"$4"|"$5"|"$6]++' "$MONS" > "$MONS.uniq" 2>/dev/null
+mv "$MONS.uniq" "$MONS"
+
 REF=$(grep -m1 '^P|' "$MONS")
 [ -z "$REF" ] && REF=$(grep -m1 '^-|' "$MONS")
 
