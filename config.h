@@ -273,8 +273,6 @@ static const char *const autostart[] = {
 	"/bin/sh", "-c", "numlockx on", NULL,
   /* dunst */
 	"/bin/sh", "-c", "dunst", NULL,
-  /* mpd rpc */
-	"/bin/sh", "-c", "sleep 5 && mpd-discord-rpc", NULL,
 	/* dark mode */
 	"/bin/sh", "-c", "gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'", NULL,
 	/* pre-clear dwmblocks signal */
@@ -287,8 +285,6 @@ static const char *const autostart[] = {
 		NULL,
 	/* portal */
 	"/bin/sh", "-c", "exec /usr/lib/xdg-desktop-portal-gtk", NULL,
-	/* mic listener */
-	"/bin/sh", "-c", "exec " HOME "/.config/scripts/statusbar/mic-listener", NULL,
   /* battery percentage watcher */
 	"/bin/sh", "-c", "exec " HOME "/.config/scripts/system/batery-watchdog", NULL,
   /* emacs daemon */
@@ -319,11 +315,6 @@ static const char *const maximalistcmd[] = {
 static const Rule rules[] = {
     { .title = "screenkey", .isfloating = 1, .monitor = -1, .nomaximalist = 1, .nofocus = 1, .alwaysbelow = 1},
     { .title = "Loadouts", .isfloating = 1, .monitor = 0},
-    { .class = "Qmmp", .isfloating = 1, .monitor = -1, .nomaximalist = 1 },
-    { .title = "Qmmp", .isfloating = 1, .monitor = -1, .nomaximalist = 1 },
-    { .class = "Qmmp",       .title = "Qmmp",      .isfloating = 1, .monitor = -1, .nomaximalist = 1 },
-    { .class = "Qmmp",       .title = "Playlist",  .isfloating = 1, .monitor = -1, .nomaximalist = 1 },
-    { .class = "Qmmp",       .title = "Equalizer", .isfloating = 1, .monitor = -1, .nomaximalist = 1 },
     {NULL, NULL, "emacs-everywhere", 0, 1, 0, 1, -1},
     {NULL, NULL, "CamPreview", 0, 1, -1},
     {"NULL", NULL, "Emacs Client", 0, 1, -1},
